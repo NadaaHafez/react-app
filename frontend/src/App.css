@@ -1,0 +1,129 @@
+/* Header */
+.header {
+  background: var(--accent);
+  color: #fff;
+  padding: 20px 32px;
+  text-align: center;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 28px;
+  color: #fff;
+}
+
+/* Nav */
+.nav {
+  background: var(--code-bg);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 32px;
+}
+
+.nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 24px;
+  justify-content: center;
+}
+
+.nav a {
+  text-decoration: none;
+  color: var(--accent);
+  font-weight: 500;
+  font-size: 16px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  transition: background 0.2s;
+}
+
+.nav a:hover {
+  background: var(--accent-bg);
+}
+
+/* Footer */
+#footer {
+  width: 100%;
+}
+
+.footer {
+  background: var(--code-bg);
+  border-top: 1px solid var(--border);
+  padding: 20px 32px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--text);
+}
+
+/* Login & Register Forms */
+.login-container,
+.register-container {
+  max-width: 400px;
+  margin: 60px auto;
+  padding: 32px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+  box-shadow: var(--shadow);
+}
+
+.login-container h2,
+.register-container h2 {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.login-container form div,
+.register-container form div {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 16px;
+}
+
+.login-container label,
+.register-container label {
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 6px;
+  color: var(--text-h);
+}
+
+.login-container input,
+.register-container input {
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 16px;
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--text-h);
+  transition: border-color 0.2s;
+}
+
+.login-container input:focus,
+.register-container input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-bg);
+}
+
+.login-container button,
+.register-container button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 8px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.login-container button:hover,
+.register-container button:hover {
+  opacity: 0.9;
+}
