@@ -127,3 +127,40 @@
 .register-container button:hover {
   opacity: 0.9;
 }
+
+/* Home Page */
+.home-container {
+  max-width: 500px;
+  margin: 60px auto;
+  padding: 40px;
+  text-align: center;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+  box-shadow: var(--shadow);
+}
+
+.home-container h2 {
+  margin-bottom: 12px;
+}
+
+.home-container p {
+  color: var(--text);
+  margin-bottom: 24px;
+}
+
+.home-container button {
+  padding: 12px 32px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.home-container button:hover {
+  opacity: 0.9;
+}

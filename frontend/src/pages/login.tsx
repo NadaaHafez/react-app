@@ -1,11 +1,12 @@
 import {useState} from 'react'
+import {useNavigate} from 'react-router-dom'
 
 
 function Login() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-
   const [message, setMessage] = useState('');
+  const navigate = useNavigate();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -13,10 +14,15 @@ function Login() {
       const res = await fetch('http://localhost:5000/api/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
         body: JSON.stringify({ email, password }),
       });
       const data = await res.json();
-      setMessage(data.message);
+      if (res.ok) {
+        navigate('/home');
+      } else {
+        setMessage(data.message);
+      }
     } catch {
       setMessage('Server error');
     }
