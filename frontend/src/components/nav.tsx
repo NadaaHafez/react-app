@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
+import api from '../api';
 
 export function Nav() {
   const [loggedIn, setLoggedIn] = useState(false);
@@ -7,16 +8,13 @@ export function Nav() {
   const location = useLocation();
 
   useEffect(() => {
-    fetch('http://localhost:5000/api/me', { credentials: 'include' })
-      .then((res) => setLoggedIn(res.ok))
+    api.get('/me')
+      .then(() => setLoggedIn(true))
       .catch(() => setLoggedIn(false));
   }, [location]);
 
   const handleLogout = async () => {
-    await fetch('http://localhost:5000/api/logout', {
-      method: 'POST',
-      credentials: 'include',
-    });
+    await api.post('/logout');
     setLoggedIn(false);
     navigate('/');
   };

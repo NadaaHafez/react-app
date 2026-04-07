@@ -13,8 +13,9 @@ services:
     depends_on:
       - mongo
     environment:
-      - MONGO_URL=mongodb://mongo:27017/myapp
-
+      JWT_SECRET: nada_react_app_secret_key_2026
+      MONGO_URL: mongodb://mongo:27017/myapp
+      ALLOWED_ORIGIN: true
   mongo:
     image: mongo:7
     ports:

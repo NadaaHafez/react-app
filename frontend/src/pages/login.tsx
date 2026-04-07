@@ -1,5 +1,7 @@
 import {useState} from 'react'
 import {useNavigate} from 'react-router-dom'
+import { isAxiosError } from 'axios'
+import api from '../api'
 
 
 function Login() {
@@ -11,20 +13,14 @@ function Login() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
-      const res = await fetch('http://localhost:5000/api/login', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        credentials: 'include',
-        body: JSON.stringify({ email, password }),
-      });
-      const data = await res.json();
-      if (res.ok) {
-        navigate('/home');
+      await api.post('/login', { email, password });
+      navigate('/home');
+    } catch (err) {
+      if (isAxiosError(err)) {
+        setMessage(err.response?.data?.message || 'Server error');
       } else {
-        setMessage(data.message);
+        setMessage('Server error');
       }
-    } catch {
-      setMessage('Server error');
     }
   };
 

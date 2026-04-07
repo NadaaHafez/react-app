@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { isAxiosError } from 'axios';
+import api from '../api';
 
 
 export function Register() {
@@ -18,20 +20,14 @@ export function Register() {
       return;
     }
     try {
-      const res = await fetch('http://localhost:5000/api/register', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        credentials: 'include',
-        body: JSON.stringify({ name, email, password }),
-      });
-      const data = await res.json();
-      if (res.ok) {
-        navigate('/home');
+      await api.post('/register', { name, email, password });
+      navigate('/home');
+    } catch (err) {
+      if (isAxiosError(err)) {
+        setMessage(err.response?.data?.message || 'Server error');
       } else {
-        setMessage(data.message);
+        setMessage('Server error');
       }
-    } catch {
-      setMessage('Server error');
     }
   };
 

@@ -1,14 +1,15 @@
 import { useEffect, useState } from 'react';
 import { Navigate } from 'react-router-dom';
+import api from '../api';
 
 export function AuthGuard({ children }: { children: React.ReactNode }) {
   const [loading, setLoading] = useState(true);
   const [authenticated, setAuthenticated] = useState(false);
 
   useEffect(() => {
-    fetch('http://localhost:5000/api/me', { credentials: 'include' })
-      .then((res) => {
-        setAuthenticated(res.ok);
+    api.get('/me')
+      .then(() => {
+        setAuthenticated(true);
         setLoading(false);
       })
       .catch(() => setLoading(false));
