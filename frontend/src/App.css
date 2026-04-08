@@ -130,10 +130,9 @@
 
 /* Home Page */
 .home-container {
-  max-width: 500px;
-  margin: 60px auto;
-  padding: 40px;
-  text-align: center;
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 32px;
   border: 1px solid var(--border);
   border-radius: 12px;
   background: var(--bg);
@@ -141,26 +140,228 @@
 }
 
 .home-container h2 {
-  margin-bottom: 12px;
+  text-align: center;
+  margin-bottom: 8px;
 }
 
-.home-container p {
-  color: var(--text);
+.logout-btn {
+  display: block;
+  margin: 0 auto 24px;
+  padding: 8px 24px;
+  background: none;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.logout-btn:hover {
+  background: var(--accent-bg);
+}
+
+.error-msg {
+  color: red;
+  text-align: center;
+  font-size: 14px;
+}
+
+/* Todo Form */
+.todo-form {
+  display: flex;
+  gap: 8px;
   margin-bottom: 24px;
 }
 
-.home-container button {
-  padding: 12px 32px;
+.todo-form input {
+  flex: 1;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 16px;
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--text-h);
+}
+
+.todo-form input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-bg);
+}
+
+.todo-form button {
+  padding: 10px 20px;
   background: var(--accent);
   color: #fff;
   border: none;
   border-radius: 8px;
   font-size: 16px;
-  font-weight: 500;
   cursor: pointer;
-  transition: opacity 0.2s;
 }
 
-.home-container button:hover {
+.todo-form button:hover {
   opacity: 0.9;
+}
+
+/* Todo List */
+.todo-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.todo-list li {
+  padding: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.todo-list li.completed span {
+  text-decoration: line-through;
+  color: var(--text);
+}
+
+.todo-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.todo-row span {
+  flex: 1;
+  text-align: left;
+  color: var(--text-h);
+}
+
+.todo-row input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  accent-color: var(--accent);
+}
+
+.todo-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.todo-actions button {
+  padding: 4px 12px;
+  font-size: 13px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: none;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.todo-actions button:hover {
+  background: var(--accent-bg);
+  color: var(--accent);
+}
+
+.edit-row {
+  display: flex;
+  gap: 8px;
+}
+
+.edit-row input {
+  flex: 1;
+  padding: 6px 10px;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  font-size: 14px;
+  background: var(--bg);
+  color: var(--text-h);
+}
+
+.edit-row button {
+  padding: 6px 12px;
+  font-size: 13px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  background: var(--accent);
+  color: #fff;
+}
+
+.edit-row button:last-child {
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+/* Audit Page */
+.audit-container {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 32px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+  box-shadow: var(--shadow);
+}
+
+.audit-container h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.audit-filters {
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.audit-filters select {
+  padding: 8px 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 14px;
+  background: var(--bg);
+  color: var(--text-h);
+  cursor: pointer;
+}
+
+.audit-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.audit-table th {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 2px solid var(--border);
+  color: var(--text-h);
+  font-weight: 600;
+}
+
+.audit-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+}
+
+.audit-table tr:hover {
+  background: var(--accent-bg);
+}
+
+.badge {
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.badge-login, .badge-register { background: #d1fae5; color: #065f46; }
+.badge-logout { background: #fef3c7; color: #92400e; }
+.badge-create_todo { background: #dbeafe; color: #1e40af; }
+.badge-update_todo { background: #e0e7ff; color: #3730a3; }
+.badge-delete_todo { background: #fee2e2; color: #991b1b; }
+
+.no-logs {
+  text-align: center;
+  color: var(--text);
+  margin-top: 20px;
 }

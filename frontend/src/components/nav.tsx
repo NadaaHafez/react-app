@@ -4,12 +4,16 @@ import api from '../api';
 
 export function Nav() {
   const [loggedIn, setLoggedIn] = useState(false);
+  const [isAdmin, setIsAdmin] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
 
   useEffect(() => {
     api.get('/me')
-      .then(() => setLoggedIn(true))
+      .then((res) => {
+        setLoggedIn(true);
+        setIsAdmin(res.data.user.role === 'admin');
+      })
       .catch(() => setLoggedIn(false));
   }, [location]);
 
@@ -30,6 +34,7 @@ export function Nav() {
         ) : (
           <>
             <li><Link to="/home">Home</Link></li>
+            {isAdmin && <li><Link to="/audit">Audit Logs</Link></li>}
             <li><a onClick={handleLogout} style={{ cursor: 'pointer' }}>Logout</a></li>
           </>
         )}

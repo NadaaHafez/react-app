@@ -1,0 +1,11 @@
+const mongoose = require('mongoose');
+
+const auditLogSchema = new mongoose.Schema({
+  user: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
+  action: { type: String, required: true }, // LOGIN, LOGOUT, REGISTER, CREATE_TODO, UPDATE_TODO, DELETE_TODO
+  resource: { type: String },              // Todo, User
+  resourceId: { type: mongoose.Schema.Types.ObjectId },
+  details: { type: String },
+}, { timestamps: true });
+
+module.exports = mongoose.model('AuditLog', auditLogSchema);

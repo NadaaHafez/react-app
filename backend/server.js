@@ -22,7 +22,11 @@ mongoose.connection.on('error', (err) => console.log('MongoDB connection error:'
 mongoose.connection.on('disconnected', () => console.log('MongoDB disconnected'));
 
 const authRoutes = require('./routes/auth');
+const todoRoutes = require('./routes/todos');
+const auditRoutes = require('./routes/audit');
 app.use('/api', authRoutes);
+app.use('/api/todos', todoRoutes);
+app.use('/api/audit', auditRoutes);
 
 app.listen(5000, () => {
   console.log('Server running on port 5000');

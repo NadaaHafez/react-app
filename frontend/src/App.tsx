@@ -2,6 +2,7 @@ import {Route, BrowserRouter, Routes} from 'react-router-dom';
 import Login from './pages/login.tsx';
 import {Register} from './pages/register.tsx';
 import {Home} from './pages/home.tsx';
+import {Audit} from './pages/audit.tsx';
 import {Header} from './components/header.tsx';
 import {Nav} from './components/nav.tsx';
 import {Footer} from './components/footer.tsx';
@@ -17,6 +18,7 @@ function App() {
       <Route path="/" element={<Login/>} />
       <Route path="/register" element={<Register/>} />
       <Route path="/home" element={<AuthGuard><Home/></AuthGuard>} />
+      <Route path="/audit" element={<AuthGuard><Audit/></AuthGuard>} />
     </Routes>
     <Footer/>
     </BrowserRouter>
