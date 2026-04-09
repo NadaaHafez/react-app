@@ -27,7 +27,7 @@ router.post('/register', async (req, res) => {
     await user.save();
     const token = jwt.sign({ id: user._id, name: user.name, email: user.email, role: user.role }, JWT_SECRET, { expiresIn: '1d' });
     res.cookie('token', token, cookieOptions);
-    await logAction(user._id, 'REGISTER', 'User', user._id, `User ${user.email} registered`);
+    await logAction(user._id, 'REGISTER', 'User', user._id, `User ${user.email} registered`, user.email);
     res.status(201).json({ message: 'User registered successfully' });
   } catch (err) {
     console.error('Auth error:', err);
@@ -47,7 +47,7 @@ router.post('/login', async (req, res) => {
 
     const token = jwt.sign({ id: user._id, name: user.name, email: user.email, role: user.role }, JWT_SECRET, { expiresIn: '1d' });
     res.cookie('token', token, cookieOptions);
-    await logAction(user._id, 'LOGIN', 'User', user._id, `User ${user.email} logged in`);
+    await logAction(user._id, 'LOGIN', 'User', user._id, `User ${user.email} logged in`, user.email);
     res.json({ message: 'Login successful' });
   } catch (err) {
     console.error('Auth error:', err);
@@ -76,7 +76,7 @@ router.post('/logout', async (req, res) => {
     const token = req.cookies.token;
     if (token) {
       const decoded = jwt.verify(token, JWT_SECRET);
-      await logAction(decoded.id, 'LOGOUT', 'User', decoded.id, `User ${decoded.email} logged out`);
+      await logAction(decoded.id, 'LOGOUT', 'User', decoded.id, `User ${decoded.email} logged out`, decoded.email);
     }
   } catch { /* ignore token errors on logout */ }
   res.clearCookie('token');

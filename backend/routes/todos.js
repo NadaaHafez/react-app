@@ -19,7 +19,7 @@ router.post('/', auth, async (req, res) => {
   try {
     const todo = new Todo({ title: req.body.title, user: req.user.id });
     await todo.save();
-    await logAction(req.user.id, 'CREATE_TODO', 'Todo', todo._id, `Created todo: "${todo.title}"`);
+    await logAction(req.user.id, 'CREATE_TODO', 'Todo', todo._id, `Created todo: "${todo.title}"`, req.user.email);
     res.status(201).json(todo);
   } catch (err) {
     res.status(500).json({ message: 'Server error', error: err.message });
@@ -35,7 +35,7 @@ router.put('/:id', auth, async (req, res) => {
       { new: true }
     );
     if (!todo) return res.status(404).json({ message: 'Todo not found' });
-    await logAction(req.user.id, 'UPDATE_TODO', 'Todo', todo._id, `Updated todo: "${todo.title}"`);
+    await logAction(req.user.id, 'UPDATE_TODO', 'Todo', todo._id, `Updated todo: "${todo.title}"`, req.user.email);
     res.json(todo);
   } catch (err) {
     res.status(500).json({ message: 'Server error', error: err.message });
@@ -47,7 +47,7 @@ router.delete('/:id', auth, async (req, res) => {
   try {
     const todo = await Todo.findOneAndDelete({ _id: req.params.id, user: req.user.id });
     if (!todo) return res.status(404).json({ message: 'Todo not found' });
-    await logAction(req.user.id, 'DELETE_TODO', 'Todo', todo._id, `Deleted todo: "${todo.title}"`);
+    await logAction(req.user.id, 'DELETE_TODO', 'Todo', todo._id, `Deleted todo: "${todo.title}"`, req.user.email);
     res.json({ message: 'Todo deleted' });
   } catch (err) {
     res.status(500).json({ message: 'Server error', error: err.message });

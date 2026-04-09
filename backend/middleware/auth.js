@@ -18,3 +18,11 @@ function auth(req, res, next) {
 }
 
 module.exports = auth;
+
+
+//The auth middleware is for protected routes — routes that require the user to already be logged in, like the todo routes (GET /todos, POST /todos, etc.). 
+// It checks for the presence of a JWT token in the cookies, verifies it
+
+// Auth routes → no middleware needed (public)
+// Todo routes → auth middleware (protected)
+// Audit routes → auth + admin middleware (admin only)  
