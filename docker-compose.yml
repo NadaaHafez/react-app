@@ -13,7 +13,6 @@ services:
     depends_on:
       - mongo
       - rabbitmq
-
     environment:
       JWT_SECRET: nada_react_app_secret_key_2026
       MONGO_URL: mongodb://mongo:27017/myapp
@@ -21,22 +20,21 @@ services:
       RABBITMQ_URL: amqp://rabbitmq:5672
       LOGGER_URL: http://logger:5001
 
-
   rabbitmq:
     image: rabbitmq:3-management
     ports:
       - "5672:5672"
       - "15672:15672"
 
-  logger: 
+  logger:
     build: ./logger
     ports:
       - "5001:5001"
-    depends_on: 
-      - mongo-logger
+    depends_on:
+      - mongo
       - rabbitmq
-    environment: 
-      MONGO_URL: mongodb://mongo-logger:27017/logs
+    environment:
+      MONGO_URL: mongodb://mongo:27017/logs
       RABBITMQ_URL: amqp://rabbitmq:5672
 
   mongo:
@@ -46,12 +44,5 @@ services:
     volumes:
       - mongo-data:/data/db
 
-  mongo-logger: 
-    image: mongo:7
-   
-    volumes:   
-      - mongo-logger-data:/data/db
-
 volumes:
   mongo-data:
-  mongo-logger-data:
