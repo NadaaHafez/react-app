@@ -3,7 +3,6 @@ import Login from './pages/login.tsx';
 import {Register} from './pages/register.tsx';
 import {Home} from './pages/home.tsx';
 import {Audit} from './pages/audit.tsx';
-import {Header} from './components/header.tsx';
 import {Nav} from './components/nav.tsx';
 import {Footer} from './components/footer.tsx';
 import {AuthGuard} from './components/AuthGuard.tsx';
@@ -12,7 +11,6 @@ import './App.css'
 function App() {
   return (
     <BrowserRouter>
-    <Header/>
     <Nav/>
     <Routes>
       <Route path="/" element={<Login/>} />

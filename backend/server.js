@@ -8,8 +8,10 @@ const cookieParser = require('cookie-parser');
 const app = express();
 
 // DOTENV variables
-const allowedOrigin = process.env.ALLOWED_ORIGIN === 'true' ? true : process.env.ALLOWED_ORIGIN || true;
+const allowedOrigin = process.env.ALLOWED_ORIGIN.split(',').map(origin => origin.trim()); // Split the comma-separated origins into an array
+console.log('Allowed Origins:', allowedOrigin); // Log the allowed origins for debugging
 app.use(cors({ origin: allowedOrigin, credentials: true }));
+
 app.use(express.json());
 app.use(cookieParser());
 app.use(morgan('dev'));

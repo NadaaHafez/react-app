@@ -16,9 +16,10 @@ services:
     environment:
       JWT_SECRET: nada_react_app_secret_key_2026
       MONGO_URL: mongodb://mongo:27017/myapp
-      ALLOWED_ORIGIN: "true"
+      ALLOWED_ORIGIN: http://localhost:5173,https://unwithheld-sedimentary-veronique.ngrok-free.dev
       RABBITMQ_URL: amqp://rabbitmq:5672
       LOGGER_URL: http://logger:5001
+      NODE_ENV: production
 
   rabbitmq:
     image: rabbitmq:3-management

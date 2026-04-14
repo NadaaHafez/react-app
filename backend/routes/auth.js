@@ -6,11 +6,13 @@ const router = express.Router();
 
 const JWT_SECRET = process.env.JWT_SECRET || 'your-secret-key';
 
+const isProduction = process.env.NODE_ENV === 'production';
 const cookieOptions = {
   httpOnly: true,
-  secure: false,
-  sameSite: 'lax',
+  secure: isProduction,
+  sameSite: isProduction ? 'none' : 'lax',
   maxAge: 24 * 60 * 60 * 1000,
+  path: '/',
 };
 
 // Register
@@ -79,7 +81,7 @@ router.post('/logout', async (req, res) => {
       await logAction(decoded.id, 'LOGOUT', 'User', decoded.id, `User ${decoded.email} logged out`, decoded.email);
     }
   } catch { /* ignore token errors on logout */ }
-  res.clearCookie('token');
+  res.clearCookie('token', { httpOnly: true, secure: isProduction, sameSite: isProduction ? 'none' : 'lax' });
   res.json({ message: 'Logged out' });
 });
 
